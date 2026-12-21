@@ -1,6 +1,6 @@
 # ALMIEL — Prototipo Funcional de Tienda Online (E-Commerce)
 
-> **Prototipo académico con datos de ejemplo** desarrollado para una actividad de Maestría en E-Commerce. No procesa transacciones ni cobros reales.
+> **Prototipo académico con datos de ejemplo** desarrollado para el curso de E-Commerce de la **Maestría en Marketing Digital**. No procesa transacciones ni cobros reales.
 
 **ALMIEL** (*«Florecer en cada hoja»*) es una microempresa colombiana de papelería creativa de autor con posicionamiento **premium accesible**, enfocada en acompañar a las mujeres mediante la escritura consciente y el **Método FLORECER**.
 
