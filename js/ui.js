@@ -188,7 +188,7 @@
 
           <div class="footer__academic" role="note">
             <span>
-              <strong>Nota académica:</strong> Este sitio es un <strong>prototipo académico de e-commerce con datos de ejemplo</strong> desarrollado para una actividad de Maestría en E-Commerce. No realiza transacciones ni cobros reales.
+              <strong>Nota académica:</strong> Este sitio es un <strong>prototipo académico de e-commerce con datos de ejemplo</strong> desarrollado para el curso de E-Commerce de la <strong>Maestría en Marketing Digital</strong>. No realiza transacciones ni cobros reales.
             </span>
             <a href="checkout.html" class="btn btn--sm" style="background: var(--honey); color: var(--ink);">Probar checkout simulado</a>
           </div>
