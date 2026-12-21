@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | ALMIEL · Agendas y Papelería de Autor</title>
+  <meta name="description" content="Explora nuestras agendas 2027 edición especial en caja tipo libro, planners de escritorio, libretas, stickers botánicos y kits de regalo.">
+  <meta property="og:title" content="Catálogo | ALMIEL · Agendas y Papelería de Autor">
+  <meta property="og:description" content="Agendas 2027 desde $109.900 COP en caja coleccionable tipo libro, planners, libretas, stickers y kits de regalo.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/agenda-frambuesa-box.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="catalogo">
+  <div id="site-header-slot"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span>Catálogo</span>
+        </nav>
+        <h1>Catálogo de Papelería de Autor</h1>
+        <p>Filtra por tu colección favorita o por tipo de producto. Todas nuestras agendas 2027 incluyen caja rígida tipo libro y el Método FLORECER.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 32px;">
+      <div class="container">
+        <div class="catalog-toolbar" role="region" aria-label="Filtros del catálogo">
+          <div class="catalog-toolbar__top">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <label for="catalog-search" class="sr-only">Buscar productos</label>
+              <input id="catalog-search" type="search" placeholder="Buscar agendas, libretas, kits, stickers...">
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+              <label for="catalog-sort" style="font-size:0.86rem; font-weight:700; color:var(--ink-muted);">Ordenar:</label>
+              <select id="catalog-sort" class="sort-select">
+                <option value="destacados">Destacados</option>
+                <option value="precio-asc">Menor a mayor precio</option>
+                <option value="precio-desc">Mayor a menor precio</option>
+                <option value="rating">Mejor calificados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group" id="filter-collections"></div>
+          <div class="filter-group" id="filter-categories"></div>
+        </div>
+
+        <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        <div class="products-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
