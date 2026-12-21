@@ -112,18 +112,27 @@
 
 .florecer-cycle {
   margin-top: 20px;
-  padding: 16px 22px;
-  border-radius: var(--radius-pill);
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
   text-align: center;
   font-family: var(--font-display);
   font-weight: 800;
+  font-size: 0.95rem;
   color: var(--raspberry);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .florecer-cycle {
+    border-radius: var(--radius-pill);
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
 }
 
 /* ---------- Catálogo: Filtros y controles (compactos y scroll horizontal en móvil) ---------- */
@@ -188,7 +197,15 @@
   border: 1px solid var(--border);
   background: var(--white);
   font-weight: 500;
-  font-size: 0.88rem;
+  font-size: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .sort-select {
+    font-size: 0.88rem;
+  }
 }
 
 .filter-group {
@@ -200,6 +217,9 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 2px;
+  padding-right: 16px;
+  mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
 }
 
 .filter-group::-webkit-scrollbar {
@@ -210,6 +230,9 @@
   .filter-group {
     flex-wrap: wrap;
     overflow-x: visible;
+    padding-right: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 }
 
@@ -378,17 +401,24 @@
   right: 0;
   bottom: 0;
   z-index: 920;
-  background: rgba(255, 251, 247, 0.96);
+  background: rgba(255, 251, 247, 0.97);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--border);
-  padding: 10px 16px;
+  padding: 10px 16px max(10px, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 -6px 20px rgba(59, 40, 46, 0.08);
   transform: translateY(110%);
   transition: transform 0.25s ease;
+}
+
+.pdp-mobile-sticky .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  font-size: 0.84rem;
 }
 
 .pdp-mobile-sticky.is-visible {
@@ -506,27 +536,42 @@
 }
 
 .pdp-shipping-mini select {
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(107, 127, 77, 0.35);
   background: var(--white);
+  font-size: 1rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 /* ---------- Carrito y Checkout ---------- */
 .cart-layout,
 .checkout-layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
+}
+
+.cart-layout > *,
+.checkout-layout > *,
+.form-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 960px) {
   .cart-layout {
     grid-template-columns: 1.45fr 1fr;
+    gap: 28px;
   }
   .checkout-layout {
     grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+  }
+  .checkout-aside {
+    position: sticky;
+    top: 94px;
   }
 }
 
@@ -534,7 +579,14 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 18px 16px;
+  max-width: 100%;
+}
+
+@media (min-width: 560px) {
+  .card-panel {
+    padding: 24px;
+  }
 }
 
 .card-panel h2,
@@ -588,15 +640,24 @@
   display: flex;
   gap: 8px;
   margin-top: 8px;
+  max-width: 100%;
 }
 
 .coupon-row input {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   padding: 10px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--white);
   text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.coupon-row .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .coupon-msg {
@@ -656,6 +717,10 @@
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--white);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 1rem;
   transition: border-color var(--transition);
 }
 
@@ -698,19 +763,30 @@
 
 .wompi-channels {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
   margin-top: 12px;
 }
 
 .wompi-channel {
-  padding: 10px 8px;
+  padding: 9px 4px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border);
   background: var(--white);
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .wompi-channels {
+    gap: 8px;
+  }
+  .wompi-channel {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
 }
 
 .wompi-channel.is-selected {
@@ -733,10 +809,56 @@
   background: var(--surface);
   border: 1.5px solid rgba(107, 127, 77, 0.35);
   border-radius: var(--radius-xl);
-  padding: 36px 26px;
+  padding: 24px 18px;
   max-width: 760px;
   margin: 0 auto;
   box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 600px) {
+  .confirmation-card {
+    padding: 36px 28px;
+  }
+}
+
+.florecer-diagram-box {
+  margin-top: 32px;
+  background: var(--cream);
+  padding: 20px 16px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .florecer-diagram-box {
+    margin-top: 44px;
+    padding: 28px;
+  }
+}
+
+.blog-rec-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blog-rec-card__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .blog-rec-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .confirmation-badge {
@@ -814,17 +936,41 @@
 
 .policy-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 28px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 2px;
+}
+
+.policy-nav::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .policy-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
 }
 
 .policy-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 28px 26px;
-  margin-bottom: 22px;
+  padding: 20px 18px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 600px) {
+  .policy-card {
+    padding: 28px 26px;
+    margin-bottom: 22px;
+  }
 }
 
 .policy-card h2 {
