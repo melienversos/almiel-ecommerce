@@ -399,33 +399,32 @@
     shipCity.addEventListener("change", updateMiniShipping);
     updateMiniShipping();
 
-    // Barra sticky inferior en móvil al hacer scroll
+    // Barra sticky inferior en móvil solo al pasar el CTA principal hacia abajo
     const stickyBar = document.createElement("div");
     stickyBar.className = "pdp-mobile-sticky";
     stickyBar.innerHTML = `
-      <div>
-        <div style="font-size:0.78rem; color:var(--ink-muted); max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(product.name)}</div>
-        <strong style="font-family:var(--font-display); color:var(--raspberry); font-size:1.05rem;">${formatCOP(product.price)}</strong>
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:0.76rem; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(product.name)}</div>
+        <strong style="font-family:var(--font-display); color:var(--raspberry); font-size:1rem;">${formatCOP(product.price)}</strong>
       </div>
-      <button type="button" class="btn btn--primary btn--sm" id="pdp-sticky-add">Agregar al carrito</button>
+      <button type="button" class="btn btn--primary btn--sm" id="pdp-sticky-add">Agregar</button>
     `;
     document.body.appendChild(stickyBar);
     document.getElementById("pdp-sticky-add").addEventListener("click", () => {
       window.ALMIEL_STORE.addItem(product.id, qty);
-      showToast(`✨ Agregaste ${qty} × "${product.name}" a tu carrito.`);
       openCartDrawer();
     });
 
     const mainAddBtn = document.getElementById("pdp-add-btn");
-    if ("IntersectionObserver" in window && mainAddBtn) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          stickyBar.classList.toggle("is-visible", !entries[0].isIntersecting);
-        },
-        { threshold: 0.1 }
-      );
-      obs.observe(mainAddBtn);
-    }
+    const updateStickyVisibility = () => {
+      if (!mainAddBtn) return;
+      const rect = mainAddBtn.getBoundingClientRect();
+      const show = rect.bottom < 0;
+      stickyBar.classList.toggle("is-visible", show);
+      document.body.classList.toggle("has-sticky-atc", show);
+    };
+    window.addEventListener("scroll", updateStickyVisibility, { passive: true });
+    updateStickyVisibility();
 
     // Related products
     const relGrid = document.getElementById("pdp-related");
@@ -474,9 +473,9 @@
       container.innerHTML = `
         <div class="cart-layout">
           <div class="card-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:18px;">
               <h2 style="margin:0;">Tus productos (${summary.count})</h2>
-              <a href="catalogo.html" style="font-size:0.88rem; color:var(--raspberry); font-weight:700;">← Seguir comprando</a>
+              <a href="catalogo.html" style="font-size:0.86rem; color:var(--raspberry); font-weight:700; white-space:nowrap;">← Seguir comprando</a>
             </div>
             ${summary.items
               .map(
@@ -533,9 +532,9 @@
                           summary.subtotal,
                           summary.activeCoupon ? summary.activeCoupon.code : ""
                         );
-                        return `<option value="${c.id}" ${c.id === summary.state.carrierId ? "selected" : ""}>${escapeHtml(c.name)} (${q.eta}) — ${
-                          q.isFree ? "GRATIS" : formatCOP(q.cost)
-                        }</option>`;
+                        return `<option value="${c.id}" ${c.id === summary.state.carrierId ? "selected" : ""}>${escapeHtml(c.name)} · ${
+                          q.isFree ? "GRATIS" : window.ALMIEL_STORE.formatCOPShort(q.cost)
+                        } (${q.eta})</option>`;
                       })
                       .join("")}
                   </select>
@@ -805,8 +804,8 @@
 
         <details class="mobile-order-summary">
           <summary>
-            <span>🛍️ Ver resumen del pedido (${summary.count})</span>
-            <span style="color:var(--raspberry);">${formatCOP(summary.total)} ▾</span>
+            <span style="font-size:0.94rem;">🛍️ Resumen (${summary.count})</span>
+            <span style="color:var(--raspberry); white-space:nowrap; font-size:0.94rem;">${formatCOP(summary.total)} ▾</span>
           </summary>
           <div class="mobile-order-summary__body">
             ${summary.items
@@ -960,7 +959,7 @@
             </div>
           </div>
 
-          <aside class="card-panel" style="position:sticky; top:94px;">
+          <aside class="card-panel checkout-aside">
             <h3>Resumen de compra</h3>
             <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border);">
               ${summary.items
@@ -1121,8 +1120,8 @@
         window.ALMIEL_STORE.clearCart();
         const toastRegion = document.getElementById("almiel-toast-region");
         if (toastRegion) toastRegion.innerHTML = "";
-        window.scrollTo({ top: 0, behavior: "smooth" });
         render();
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
     }
 
@@ -1158,14 +1157,16 @@
             ${post.content.map((p) => `<p style="font-size:1.02rem; color:var(--ink);">${escapeHtml(p)}</p>`).join("")}
             ${
               rel
-                ? `<div style="margin-top:14px; padding:18px; border-radius:var(--radius-md); background:var(--cream); border:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
-                     <img src="${rel.images[0].src}" alt="${escapeHtml(rel.name)}" style="width:74px; height:74px; border-radius:12px; object-fit:cover;">
-                     <div style="flex:1;">
-                       <span style="font-size:0.78rem; font-weight:700; color:var(--olive); text-transform:uppercase;">Producto recomendado para este ritual</span>
-                       <strong style="display:block; font-family:var(--font-display);">${escapeHtml(rel.name)}</strong>
-                       <span style="color:var(--raspberry); font-weight:700;">${window.ALMIEL_STORE.formatCOP(rel.price)}</span>
+                ? `<div class="blog-rec-card">
+                     <div class="blog-rec-card__top">
+                       <img src="${rel.images[0].src}" alt="${escapeHtml(rel.name)}" style="width:64px; height:64px; border-radius:12px; object-fit:cover; flex-shrink:0;">
+                       <div style="min-width:0;">
+                         <span style="font-size:0.74rem; font-weight:700; color:var(--olive-dark); text-transform:uppercase; display:block;">Recomendado</span>
+                         <strong style="display:block; font-family:var(--font-display); font-size:0.96rem;">${escapeHtml(rel.name)}</strong>
+                         <span style="color:var(--raspberry); font-weight:700; font-size:0.9rem;">${window.ALMIEL_STORE.formatCOP(rel.price)}</span>
+                       </div>
                      </div>
-                     <a href="producto.html?id=${rel.id}" class="btn btn--primary btn--sm">Ver producto</a>
+                     <a href="producto.html?id=${rel.id}" class="btn btn--primary btn--sm" style="white-space:nowrap;">Ver producto</a>
                    </div>`
                 : ""
             }

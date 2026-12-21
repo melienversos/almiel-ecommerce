@@ -51,7 +51,7 @@
       <a class="skip-link" href="#main-content">Ir al contenido principal</a>
       <div class="promo-bar" role="region" aria-label="Promoción vigente">
         <div class="container promo-bar__inner">
-          <span>✨ Envío gratis desde <strong>$180.000</strong> · Cupón</span>
+          <span>✨ Envío gratis +$180k · Cupón</span>
           <span class="promo-bar__code">FLORECER10</span>
           <span class="promo-bar__extra">para 10% OFF en tu primera agenda</span>
         </div>
@@ -362,6 +362,8 @@
   function openCartDrawer() {
     ensureCartDrawer();
     renderCartDrawerContents();
+    const toastRegion = document.getElementById("almiel-toast-region");
+    if (toastRegion) toastRegion.innerHTML = "";
     document.getElementById("almiel-drawer-backdrop").classList.add("is-open");
     document.getElementById("almiel-cart-drawer").classList.add("is-open");
     document.body.style.overflow = "hidden";
