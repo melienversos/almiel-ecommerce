@@ -22,7 +22,7 @@
 - **Checkout simulado (`checkout.html`):** botón rápido **«Autocompletar ejemplo (Isabella)»**, selección de transportadora vía **mipaquete.com**, elección de pago simulado con **Wompi** (Tarjeta, PSE o Nequi) o **Contraentrega**, validación de políticas legales y pantalla de confirmación imprimible con número de orden y guía simulada.
 - **Nosotras y Método FLORECER (`nosotras.html`):** esencia de marca y explicación paso a paso de las tres fases (**Sembrar**: Focalizar, Liberar, Organizar → **Cultivar**: Registrar, Evaluar, Conectar → **Florecer**: Evolucionar, Reconocer) más su ciclo continuo.
 - **Blog (`blog.html`):** 3 entradas completas sobre organización consciente, rituales de escritura y bienestar, con lector integrado y recomendaciones de producto.
-- **FAQ y Políticas Legales (`politicas.html`):** acordeón de preguntas frecuentes, política de envíos (mipaquete.com), devoluciones y garantías, **Derecho de retracto (Ley 1480 de 2011)** y **Tratamiento de datos personales (Ley 1581 de 2012)**.
+- **FAQ y Políticas Legales (`politicas.html`):** acordeón de preguntas frecuentes, política de envíos (mipaquete.com), devoluciones y garantías, **Derecho de retracto (Ley 1480 de 2011 actualizada por la Ley 2439 de 2024 — reembolso máximo en 15 días calendario)**, **Tratamiento de datos personales (Ley 1581 de 2012)** y **canal visible de PQRS y Reversión del pago** con formulario simulado de radicación.
 - **Accesibilidad y conversión:** diseño *mobile-first* responsive, navegación con teclado, contraste accesible, botón flotante de WhatsApp y enlaces a redes sociales.
 
 ---
