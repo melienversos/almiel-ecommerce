@@ -162,7 +162,8 @@
                 <li><a href="blog.html">Blog de bienestar</a></li>
                 <li><a href="politicas.html#faq">Preguntas frecuentes</a></li>
                 <li><a href="politicas.html#envios">Envíos (mipaquete.com)</a></li>
-                <li><a href="politicas.html#retracto">Derecho de retracto (Ley 1480)</a></li>
+                <li><a href="politicas.html#retracto">Retracto (Ley 1480 / 2439)</a></li>
+                <li><a href="politicas.html#pqrs">PQRS y Reversión del pago</a></li>
                 <li><a href="politicas.html#datos">Tratamiento de datos (Ley 1581)</a></li>
               </ul>
             </div>

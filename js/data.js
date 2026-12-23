@@ -629,7 +629,12 @@ window.ALMIEL_DATA = {
     {
       question: "¿Puedo ejercer mi derecho de retracto o solicitar un cambio?",
       answer:
-        "Claro que sí. Cumplimos con la Ley 1480 de 2011 (Estatuto del Consumidor de Colombia): cuentas con 5 días hábiles después de recibir tu pedido para ejercer el derecho de retracto, siempre que el producto y su caja de colección se devuelvan sin uso y en perfecto estado. Si recibes algún defecto de fábrica, gestionamos reposición sin costo."
+        "Claro que sí. Cumplimos con la Ley 1480 de 2011 actualizada por la Ley 2439 de 2024: cuentas con 5 días hábiles desde la entrega para ejercer el derecho de retracto devolviendo el producto sin uso y en su empaque original, y realizamos la devolución del dinero en un plazo máximo de 15 días calendario. Si recibes algún defecto de fábrica, gestionamos reposición sin costo."
+    },
+    {
+      question: "¿Dónde radico una PQRS o solicito la reversión del pago?",
+      answer:
+        "En nuestra sección de PQRS y Reversión del pago (politicas.html#pqrs), disponible también en el pie de página de todo el sitio, puedes radicar peticiones, quejas, reclamos, retractos o solicitar la reversión del pago en compras electrónicas (Wompi) dentro de los 5 días hábiles siguientes a la causal legal, recibiendo número de radicado."
     }
   ],
 

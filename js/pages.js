@@ -954,7 +954,7 @@
 
               <label style="display:flex; align-items:flex-start; gap:10px; margin-top:18px; font-size:0.86rem; color:var(--ink-muted); cursor:pointer;">
                 <input type="checkbox" id="co-terms" checked style="margin-top:4px; accent-color:var(--raspberry);">
-                <span>Acepto las <a href="politicas.html#datos" target="_blank" style="color:var(--raspberry); text-decoration:underline;">políticas de tratamiento de datos (Ley 1581 de 2012)</a> y el <a href="politicas.html#retracto" target="_blank" style="color:var(--raspberry); text-decoration:underline;">derecho de retracto (Ley 1480 de 2011)</a>.</span>
+                <span>Acepto las <a href="politicas.html#datos" target="_blank" style="color:var(--raspberry); text-decoration:underline;">políticas de tratamiento de datos (Ley 1581 de 2012)</a>, el <a href="politicas.html#retracto" target="_blank" style="color:var(--raspberry); text-decoration:underline;">derecho de retracto (Ley 1480 de 2011 y Ley 2439 de 2024)</a> y conozco el canal de <a href="politicas.html#pqrs" target="_blank" style="color:var(--raspberry); text-decoration:underline;">PQRS y reversión del pago</a>.</span>
               </label>
             </div>
           </div>
@@ -1218,20 +1218,58 @@
      ------------------------------------------------------------------------ */
   function initPoliciesPage() {
     const faqRoot = document.getElementById("faq-accordion");
-    if (!faqRoot) return;
-    faqRoot.innerHTML = window.ALMIEL_DATA.faqs
-      .map(
-        (f, i) => `
-        <details class="faq-item" ${i === 0 ? "open" : ""}>
-          <summary>
-            <span>${escapeHtml(f.question)}</span>
-            <span aria-hidden="true" style="color:var(--raspberry); font-size:1.2rem;">+</span>
-          </summary>
-          <div class="faq-item__body">${escapeHtml(f.answer)}</div>
-        </details>
-      `
-      )
-      .join("");
+    if (faqRoot) {
+      faqRoot.innerHTML = window.ALMIEL_DATA.faqs
+        .map(
+          (f, i) => `
+          <details class="faq-item" ${i === 0 ? "open" : ""}>
+            <summary>
+              <span>${escapeHtml(f.question)}</span>
+              <span aria-hidden="true" style="color:var(--raspberry); font-size:1.2rem;">+</span>
+            </summary>
+            <div class="faq-item__body">${escapeHtml(f.answer)}</div>
+          </details>
+        `
+        )
+        .join("");
+    }
+
+    const pqrsForm = document.getElementById("pqrs-form");
+    const pqrsFeedback = document.getElementById("pqrs-feedback");
+    if (pqrsForm && pqrsFeedback) {
+      pqrsForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = document.getElementById("pqrs-type").value;
+        const name = document.getElementById("pqrs-name").value.trim();
+        const email = document.getElementById("pqrs-email").value.trim();
+        const detail = document.getElementById("pqrs-detail").value.trim();
+        const order = document.getElementById("pqrs-order").value.trim();
+
+        if (!name || !email || !detail) {
+          pqrsFeedback.innerHTML =
+            '<p style="color:var(--raspberry); font-weight:700; font-size:0.88rem;">Por favor completa tu nombre, correo electrónico y el detalle de tu solicitud.</p>';
+          return;
+        }
+
+        const radicado = "PQRS-ALM-" + String(Math.floor(100000 + Math.random() * 900000));
+        const fecha = new Date().toLocaleDateString("es-CO", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+
+        pqrsFeedback.innerHTML = `
+          <div style="background:var(--olive-soft); border:1px solid rgba(79,97,54,0.3); border-radius:var(--radius-md); padding:14px 16px; font-size:0.9rem; color:var(--ink);">
+            <strong style="color:var(--olive-dark); display:block; margin-bottom:4px;">✓ Solicitud radicada (simulación académica)</strong>
+            <div>Radicado: <strong>${radicado}</strong> · Fecha: ${fecha}</div>
+            <div>Tipo: <strong>${escapeHtml(type)}</strong>${order ? ` · Pedido: ${escapeHtml(order)}` : ""}</div>
+            <div style="margin-top:4px; color:var(--ink-muted);">Enviaremos respuesta simulada a <strong>${escapeHtml(email)}</strong> conforme a los plazos de la Ley 1480 de 2011 y la Ley 2439 de 2024.</div>
+          </div>
+        `;
+        pqrsForm.reset();
+        showToast(`✓ Radicado generado: ${radicado}`);
+      });
+    }
   }
 
   /* Boot per page */
